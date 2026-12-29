@@ -1,0 +1,186 @@
+# Sample Master Experience Bank (fictional profile for testing `jobfit`)
+# Every ID across summaries, skills, experience, projects, education, and achievements must be unique.
+
+basics:
+  name: "Aarav Mehta"
+  email: "aarav.mehta@example.invalid"
+  phone: "+91 98000 00000"
+  location: "Bengaluru, India"
+  linkedin: "https://linkedin.com/in/aarav-mehta-demo"
+  github: "https://github.com/aarav-mehta-demo"
+  portfolio: "https://aaravmehta.demo"
+  summaries:
+    - id: sum_backend
+      label: "Backend / Distributed Systems"
+      tags: ["backend", "python", "go", "payments", "microservices", "postgresql", "redis"]
+      text: "Backend engineer focused on reliable APIs, low-latency payment systems, and PostgreSQL/Redis services built in Python and Go."
+    - id: sum_ml
+      label: "Applied AI / LLM Systems"
+      tags: ["llm", "rag", "python", "fastapi", "nlp", "mlops"]
+      text: "Software engineer building grounded LLM workflows, retrieval pipelines, and fast Python inference APIs."
+
+skills:
+  - id: sk_python
+    name: "Python"
+    category: "Languages"
+    aliases: ["py"]
+  - id: sk_go
+    name: "Go"
+    category: "Languages"
+    aliases: ["golang"]
+  - id: sk_ts
+    name: "TypeScript"
+    category: "Languages"
+    aliases: ["ts"]
+  - id: sk_fastapi
+    name: "FastAPI"
+    category: "Backend"
+    aliases: []
+  - id: sk_django
+    name: "Django"
+    category: "Backend"
+    aliases: []
+  - id: sk_postgres
+    name: "PostgreSQL"
+    category: "Data"
+    aliases: ["postgres"]
+  - id: sk_redis
+    name: "Redis"
+    category: "Data"
+    aliases: []
+  - id: sk_kafka
+    name: "Kafka"
+    category: "Data"
+    aliases: []
+  - id: sk_docker
+    name: "Docker"
+    category: "Infra"
+    aliases: []
+  - id: sk_aws
+    name: "AWS"
+    category: "Infra"
+    aliases: ["amazon web services"]
+  - id: sk_react
+    name: "React"
+    category: "Frontend"
+    aliases: []
+  - id: sk_rag
+    name: "RAG"
+    category: "AI"
+    aliases: ["retrieval augmented generation"]
+
+experience:
+  - id: exp_payflow
+    company: "PayFlow Technologies"
+    role: "Software Engineer II"
+    location: "Bengaluru, India"
+    start_date: "Jun 2024"
+    end_date: "Present"
+    bullets:
+      - id: exp_payflow_b1
+        text: "Re-architected the UPI reconciliation service in Go and PostgreSQL, cutting p99 processing latency from 310ms to 180ms at 50k transactions per hour."
+        tags: ["backend", "payments", "performance"]
+        skills: ["sk_go", "sk_postgres"]
+        metrics: ["310ms", "180ms", "50k"]
+      - id: exp_payflow_b2
+        text: "Built idempotent webhook retry workers backed by Redis and Kafka, reducing failed settlement incidents by 42%."
+        tags: ["distributed systems", "reliability", "payments"]
+        skills: ["sk_redis", "sk_kafka", "sk_python"]
+        metrics: ["42%"]
+      - id: exp_payflow_b3
+        text: "Containerized 6 core FastAPI microservices with Docker on AWS ECS and added structured logging and alerting."
+        tags: ["devops", "microservices", "cloud"]
+        skills: ["sk_fastapi", "sk_docker", "sk_aws"]
+        metrics: ["6"]
+      - id: exp_payflow_b4
+        text: "Designed an internal admin portal in React and TypeScript for ops teams to inspect disputed payouts."
+        tags: ["frontend", "internal tools"]
+        skills: ["sk_react", "sk_ts"]
+        metrics: []
+
+  - id: exp_verve
+    company: "Verve Analytics"
+    role: "Software Engineer"
+    location: "Pune, India"
+    start_date: "Jul 2022"
+    end_date: "May 2024"
+    bullets:
+      - id: exp_verve_b1
+        text: "Developed REST APIs in Python and Django serving 1.2M daily analytics queries with Redis caching."
+        tags: ["backend", "api", "caching"]
+        skills: ["sk_python", "sk_django", "sk_redis"]
+        metrics: ["1.2M"]
+      - id: exp_verve_b2
+        text: "Optimized slow PostgreSQL reporting queries using composite indexing and partitioning, lowering CPU usage by 35%."
+        tags: ["database", "performance"]
+        skills: ["sk_postgres"]
+        metrics: ["35%"]
+      - id: exp_verve_b3
+        text: "Implemented a document Q&A prototype using Python, FastAPI, and RAG over customer support tickets."
+        tags: ["ai", "llm", "nlp"]
+        skills: ["sk_python", "sk_fastapi", "sk_rag"]
+        metrics: []
+
+projects:
+  - id: proj_ledgerlite
+    name: "LedgerLite"
+    url: "https://github.com/aarav-mehta-demo/ledgerlite"
+    date: "2025"
+    description: "Open-source double-entry ledger API with idempotency keys and audit trails."
+    tech: ["Go", "PostgreSQL", "Docker"]
+    tags: ["fintech", "payments", "backend"]
+    bullets:
+      - id: proj_ledgerlite_b1
+        text: "Implemented ACID double-entry journal postings in Go and PostgreSQL with strict idempotency keys."
+        tags: ["payments", "database"]
+        skills: ["sk_go", "sk_postgres"]
+      - id: proj_ledgerlite_b2
+        text: "Packaged local benchmark and integration suite with Docker Compose for reproducible load tests."
+        tags: ["testing", "docker"]
+        skills: ["sk_docker"]
+
+  - id: proj_docguard
+    name: "DocGuard"
+    url: "https://github.com/aarav-mehta-demo/docguard"
+    date: "2024"
+    description: "Grounded RAG citation checker that flags unsupported numeric claims in generated summaries."
+    tech: ["Python", "FastAPI", "RAG", "Redis"]
+    tags: ["llm", "ai", "verification"]
+    bullets:
+      - id: proj_docguard_b1
+        text: "Built a FastAPI verification pipeline that traces every cited metric in LLM outputs back to retrieved source chunks."
+        tags: ["llm", "rag", "backend"]
+        skills: ["sk_python", "sk_fastapi", "sk_rag"]
+      - id: proj_docguard_b2
+        text: "Cached embedding lookups in Redis, cutting average query response time by 48%."
+        tags: ["caching", "performance"]
+        skills: ["sk_redis"]
+
+  - id: proj_splitbox
+    name: "SplitBox"
+    url: "https://github.com/aarav-mehta-demo/splitbox"
+    date: "2023"
+    description: "Minimal expense-splitting web app built with React and TypeScript."
+    tech: ["React", "TypeScript", "Django"]
+    tags: ["frontend", "fullstack"]
+    bullets:
+      - id: proj_splitbox_b1
+        text: "Built responsive group settlement screens in React and TypeScript backed by a Django REST API."
+        tags: ["frontend", "api"]
+        skills: ["sk_react", "sk_ts", "sk_django"]
+
+education:
+  - id: edu_btech
+    institution: "NIT Surathkal"
+    degree: "B.Tech in Computer Science and Engineering"
+    location: "Surathkal, India"
+    start_date: "2018"
+    end_date: "2022"
+    details:
+      - "CGPA: 8.6 / 10"
+
+achievements:
+  - id: ach_oss
+    text: "Contributed schema validation and query-timeout improvements to an open-source PostgreSQL migration CLI."
+    tags: ["open source", "postgresql"]
+    skills: ["sk_postgres"]

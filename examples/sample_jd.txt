@@ -1,0 +1,25 @@
+Senior Backend Engineer (Payments Platform)
+Company: KaveriPay
+Location: Bengaluru, India (Hybrid)
+Hiring Manager: Priya Nair
+Contact: careers@kaveripay.in
+
+About the role:
+We are looking for a Backend Engineer to scale our UPI and merchant payout services in Bengaluru.
+
+Requirements:
+- Strong experience building high-throughput backend microservices in Go or Python
+- Hands-on expertise with PostgreSQL query optimization and Redis caching
+- Experience with Kafka or event-driven distributed systems
+- Familiarity with Docker and AWS in production
+- Experience running production workloads on Kubernetes and managing infrastructure with Terraform
+
+Nice to have:
+- Experience with FastAPI
+- Background in fintech or payments reconciliation
+- Familiarity with OpenTelemetry
+
+Responsibilities:
+- Design reliable, idempotent payout APIs and reconciliation pipelines
+- Improve latency and observability across core payment services
+- Collaborate with product and operations teams to debug settlement issues

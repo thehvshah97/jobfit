@@ -1,0 +1,18 @@
+# Public ATS watchlist for `jobfit search` (no API keys required).
+# Supported ATS values: greenhouse, lever, ashby
+# To find a company's board token, check the slug in their careers URL:
+#   https://boards.greenhouse.io/<board>
+#   https://jobs.lever.co/<board>
+#   https://jobs.ashbyhq.com/<board>
+#
+# Replace or add companies you want to monitor in India / remote:
+
+companies:
+  - name: "Stripe"
+    ats: "greenhouse"
+    board: "stripe"
+    domain: "stripe.com"
+  - name: "Databricks"
+    ats: "greenhouse"
+    board: "databricks"
+    domain: "databricks.com"

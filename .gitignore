@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets & personal data (repo root only; keep examples/ tracked)
+.env
+.env.*
+!.env.example
+/experience.yaml
+/companies.yaml
+/applications/
+/jobs.json
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
