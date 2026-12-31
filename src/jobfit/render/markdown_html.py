@@ -42,6 +42,7 @@ def build_resume_payload(profile: MasterProfile, bundle: TailoredBundle) -> dict
                 "location": exp.location,
                 "start_date": exp.start_date,
                 "end_date": exp.end_date,
+                "roles": [r.model_dump() for r in exp.roles],
                 "score": e_sel.score,
                 "bullets": bullets,
             }
@@ -144,6 +145,9 @@ def render_resume_markdown(payload: dict[str, Any]) -> str:
             lines.append(f"### {exp['role']} — {exp['company']} ({exp['start_date']} – {exp['end_date']})")
             if exp["location"]:
                 lines.append(f"*{exp['location']}*")
+            if exp.get("roles"):
+                for rp in exp["roles"]:
+                    lines.append(f"- *{rp['role']}* ({rp['start_date']} – {rp['end_date']})")
             for bullet in exp["bullets"]:
                 lines.append(f"- {bullet}")
             lines.append("")
@@ -165,7 +169,8 @@ def render_resume_markdown(payload: dict[str, Any]) -> str:
     if payload["education"]:
         lines.append("## Education")
         for edu in payload["education"]:
-            lines.append(f"### {edu['degree']} — {edu['institution']} ({edu['start_date']} – {edu['end_date']})")
+            period = f"{edu['start_date']} – {edu['end_date']}" if edu["start_date"] else edu["end_date"]
+            lines.append(f"### {edu['degree']} — {edu['institution']} ({period})")
             if edu["details"]:
                 lines.append(" • ".join(edu["details"]))
             lines.append("")
@@ -228,11 +233,12 @@ def render_resume_html(payload: dict[str, Any]) -> str:
     if payload["education"]:
         blocks = []
         for edu in payload["education"]:
+            period = f"{edu['start_date']} – {edu['end_date']}" if edu["start_date"] else edu["end_date"]
             details = f"<div class='meta'>{esc(' • '.join(edu['details']))}</div>" if edu["details"] else ""
             blocks.append(
                 f"<div class='item'><div class='item-head'>"
                 f"<strong>{esc(edu['degree'])}</strong> — {esc(edu['institution'])}"
-                f"<span>{esc(edu['start_date'])} – {esc(edu['end_date'])}</span></div>{details}</div>"
+                f"<span>{esc(period)}</span></div>{details}</div>"
             )
         sections.append(f"<section><h2>Education</h2>{''.join(blocks)}</section>")
 

@@ -46,6 +46,12 @@ class BulletItem(BaseModel):
     metrics: list[str] = Field(default_factory=list)
 
 
+class RolePeriod(BaseModel):
+    role: str = Field(..., min_length=1)
+    start_date: str = ""
+    end_date: str = "Present"
+
+
 class ExperienceItem(BaseModel):
     id: str = Field(..., min_length=1)
     company: str = Field(..., min_length=1)
@@ -53,6 +59,7 @@ class ExperienceItem(BaseModel):
     location: str = ""
     start_date: str = ""
     end_date: str = "Present"
+    roles: list[RolePeriod] = Field(default_factory=list)
     bullets: list[BulletItem] = Field(default_factory=list)
 
 

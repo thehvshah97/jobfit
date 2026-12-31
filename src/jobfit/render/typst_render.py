@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -55,13 +56,19 @@ def _drop_lowest_item(payload: dict[str, Any]) -> bool:
 
 
 def compile_typst_pdf(template_path: Path, data_json_path: Path, output_pdf_path: Path) -> None:
+    tpl = template_path.resolve()
+    data = data_json_path.resolve()
+    root_dir = Path(os.path.commonpath([str(tpl.parent), str(data.parent)]))
+    rel_data = "/" + data.relative_to(root_dir).as_posix()
     cmd = [
         "typst",
         "compile",
-        str(template_path),
-        str(output_pdf_path),
+        "--root",
+        str(root_dir),
+        str(tpl),
+        str(output_pdf_path.resolve()),
         "--input",
-        f"data={data_json_path}",
+        f"data={rel_data}",
     ]
     subprocess.run(cmd, check=True, capture_output=True, text=True)
 
